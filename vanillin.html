@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanillin Production Process — Caroline Gardner</title>
+<meta name="description" content="Senior capstone: a plant that converts Kraft lignin into vanillin, modeled in Aspen Plus, with a block flow diagram, FMEA hazard analysis and the full design report.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html">Caroline Gardner</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <ul class="nav__menu" id="nav-menu">
+      <li class="nav__item"><a class="nav__link" href="index.html">Home</a></li>
+      <li class="nav__item">
+        <a class="nav__link" href="projects.html" aria-current="page">Projects</a>
+        <ul class="nav__drop">
+          <li><a href="vanillin.html">Vanillin Production Process</a></li>
+          <li><a href="biosensor.html">Fluorescent Biosensor Proposal</a></li>
+        </ul>
+      </li>
+      <li class="nav__item"><a class="nav__link" href="internship.html">Internship</a></li>
+      <li class="nav__item"><a class="nav__link" href="about.html">About me</a></li>
+    </ul>
+    <div class="nav__contact" id="nav-contact">
+      <a href="https://www.linkedin.com/in/caroline-gardner-127816294/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.4"/><path d="M7.4 10.2v6.6"/><path d="M7.4 7.5h.01"/><path d="M11.2 16.8v-6.6"/><path d="M11.2 12.6c0-1.4 1-2.4 2.4-2.4s2.6 1 2.6 2.7v4.1"/></svg>LinkedIn</a>
+      <a href="mailto:caroline.gardner@colorado.edu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.8" y="5" width="18.4" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>Email</a>
+      <a href="files/Caroline-Gardner-Resume.pdf" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11"/><path d="M8 10.8 12 14.8l4-4"/><path d="M4.5 16.5v2.2a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-2.2"/></svg>Résumé</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">Senior capstone · CHEN 4520 · Fall 2026</p>
+      <h1>Vanillin Production Process</h1>
+      <p>Turning Kraft lignin, a byproduct of papermaking, into 200 kilograms of vanillin an hour.</p>
+    </div>
+
+    <div class="layout-rail">
+      <nav class="rail" aria-label="Sections of this project">
+        <ol>
+          <li><a href="#overview">The project</a></li>
+          <li><a href="#simulation">Process simulation</a></li>
+          <li><a href="#bfd">Block flow diagram</a></li>
+          <li><a href="#hazard">Hazard analysis</a></li>
+          <li><a href="#report">The full report</a></li>
+          <li><a href="#results">What we found</a></li>
+        </ol>
+      </nav>
+
+      <div>
+        <section class="section" id="overview">
+          <h2><svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4h6v3H9z"/><path d="M15 5.5h2.5A1.5 1.5 0 0 1 19 7v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V7a1.5 1.5 0 0 1 1.5-1.5H9"/><path d="M8.5 11.5h7"/><path d="M8.5 15.5h4.5"/></svg><span>The project</span></h2>
+          <p>Our three person team designed a plant that would turn Kraft lignin, a byproduct of papermaking, into vanillin with a design target of 200 kilograms of vanillin produced per hour. We built an Aspen Plus model to see how materials and energy moved through the plant and how a change in one step would affect the rest. We then used our own calculations to check the model, estimate equipment sizes, and evaluate safety. The project brought together what we'd learned about fluid flow, heat transfer, and separations in one plant design.</p>
+
+          <div class="table-meta" style="margin-top:30px">
+            <div><span>Design target</span>200 kg vanillin crystals per hour</div>
+            <div><span>Annual capacity</span>1,600,000 kg per year</div>
+            <div><span>Feedstock</span>40,800 kg/h Kraft lignin liquor</div>
+            <div><span>Site</span>Eastern Colorado</div>
+          </div>
+        </section>
+
+        <section class="section" id="simulation">
+          <h2><svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M9 6.5h6"/><path d="M6 9v5.5a1 1 0 0 0 1 1h2"/><path d="M18 9v5.5a1 1 0 0 1-1 1h-2"/></svg><span>Process simulation</span></h2>
+          <p>We started from an existing batch-wise SuperPro Designer simulation and converted it into a continuous Aspen Plus V15 model, so the plant could be assessed at steady state. The model carries every stream, reaction and separation in the process, which let us verify the material and energy balances and pull out the equipment sizes and utility loads.</p>
+          <figure class="figure">
+            <div class="figure__frame">
+              <img src="assets/img/aspen.jpg" alt="Aspen Plus process flow diagram of the vanillin plant, showing reactors, flash drum, evaporator, extractor, two distillation columns, crystalliser, centrifuge and dryers" data-zoom="assets/img/aspen-full.jpg" data-zoom-cap="Aspen Plus process flow diagram of the vanillin plant">
+              <p class="figure__zoomhint">Click to enlarge</p>
+            </div>
+            <figcaption>The Aspen Plus flowsheet. Lignin and air enter at the oxidation reactor on the left; the finished vanillin crystals leave as PRODUCT at the lower right. Click the flowsheet to open it full size.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="bfd">
+          <h2><svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="7" height="5" rx="1"/><rect x="14" y="15.5" width="7" height="5" rx="1"/><path d="M10 6h5a2 2 0 0 1 2 2v7"/><path d="M15 13.5 17 15.5 19 13.5"/></svg><span>Block flow diagram</span></h2>
+          <p>Before the detailed flowsheet, the process is easier to follow as blocks. Lignin is oxidized to vanillin fragments, neutralized for easier separation, concentrated in an evaporator, washed with ethyl acetate in the extractor to strip out excess phenolics, crystallized, then spun, washed and dried into the final crystalline product.</p>
+          <figure class="figure">
+            <div class="figure__frame">
+              <img src="assets/img/bfd.jpg" alt="Block flow diagram of vanillin production from Kraft lignin liquor, from the oxidation reactor through to the dried product" data-zoom="assets/img/bfd.jpg" data-zoom-cap="Block flow diagram of vanillin production from Kraft lignin liquor">
+              <p class="figure__zoomhint">Click to enlarge</p>
+            </div>
+            <figcaption>Figure 3.1 from our report: a simplified view of the main units and streams. Dark blue arrows are process streams, light blue reactant streams, red waste streams and green recycle streams. Mixers, splitters, pumps, condensers and heat exchangers are left out for clarity.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="hazard">
+          <h2><svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.2 2.9 19a1.4 1.4 0 0 0 1.2 2.1h15.8A1.4 1.4 0 0 0 21.1 19L12 4.2Z"/><path d="M12 10v4"/><path d="M12 17.4h.01"/></svg><span>Hazard analysis</span></h2>
+          <p>A plant design is not finished until you have asked what happens when each piece of it fails. We worked through a Failure Mode and Effects Analysis for DIST-2, the second distillation column, because it runs hot under pressure with ethyl acetate in the stream, which is flammable.</p>
+
+          <div class="table-meta" style="margin-top:26px">
+            <div><span>Node</span>Second distillation column, DIST-2</div>
+            <div><span>Equipment</span>8-stage column, total condenser, kettle reboiler</div>
+            <div><span>Analysis type</span>Process FMEA</div>
+            <div><span>Assessment date</span>4 December 2026</div>
+          </div>
+
+          <div class="table-scroll bleed-left">
+            <table class="fmea">
+              <caption class="visually-hidden"></caption>
+              <thead>
+                <tr>
+                  <th scope="col">Potential failure mode</th>
+                  <th scope="col">LR</th>
+                  <th scope="col">Effect of failure</th>
+                  <th scope="col">SR</th>
+                  <th scope="col">RPN</th>
+                  <th scope="col">Root cause of failure</th>
+                  <th scope="col">Proposed mitigation</th>
+                  <th scope="col">NLR</th>
+                  <th scope="col">NSR</th>
+                  <th scope="col">NRPN</th>
+                  <th scope="col">Comments / rationale</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>High column pressure</td><td class="num">3</td><td>Overpressure, solvent release, possible vessel damage</td><td class="num">5</td><td class="num risk-high">15</td><td>Blocked pipe above unit or condenser failure</td><td>High pressure shutdown, PSV, and a pressure alarm</td><td class="num">1</td><td class="num">5</td><td class="num risk-low">5</td><td>Very high priority due to flammability of ethyl acetate</td></tr>
+                <tr><td>Low column pressure</td><td class="num">3</td><td>Air gets into column, incomplete separation</td><td class="num">4</td><td class="num risk-mod">12</td><td>Excessive condensation or pressure controller malfunction</td><td>Low pressure alarm</td><td class="num">1</td><td class="num">4</td><td class="num risk-low">4</td><td>Reduced amount of air that could enter the unit</td></tr>
+                <tr><td>Condenser cooling failure</td><td class="num">3</td><td>Vapor accumulation and increased pressure</td><td class="num">5</td><td class="num risk-high">15</td><td>Cooling utility loss or failure of valve</td><td>Cold flow alarm and automatic reboiler shut down</td><td class="num">1</td><td class="num">5</td><td class="num risk-low">5</td><td>Prevents generating too much vapor without condensation to balance</td></tr>
+                <tr><td>Excessive condenser cooling</td><td class="num">3</td><td>Pressure instability, unnecessary energy consumption</td><td class="num">3</td><td class="num risk-mod">9</td><td>Cooling valve open too long</td><td>Temperature monitor and cooling flow control</td><td class="num">1</td><td class="num">3</td><td class="num risk-low">3</td><td>Good for maintaining stable overhead conditions</td></tr>
+                <tr><td>Reflux pump failure</td><td class="num">3</td><td>Loss of reflux and reduced separation efficiency</td><td class="num">4</td><td class="num risk-mod">12</td><td>Motor failure</td><td>Low flow alarm, or a standby pump</td><td class="num">1</td><td class="num">4</td><td class="num risk-low">4</td><td>Maintains complete separation</td></tr>
+                <tr><td>Excessive reflux flow</td><td class="num">3</td><td>Column flooding and increased energy consumption</td><td class="num">3</td><td class="num risk-mod">9</td><td>Reflux valve failure</td><td>High flow alarm</td><td class="num">1</td><td class="num">3</td><td class="num risk-low">3</td><td>Prevents over-accumulation of liquid</td></tr>
+                <tr><td>Low reboiler heat duty</td><td class="num">4</td><td>Decreased vapor production and poor separation</td><td class="num">3</td><td class="num risk-mod">12</td><td>Heating utility failure</td><td>Low temperature alarm and utility monitoring device</td><td class="num">2</td><td class="num">3</td><td class="num risk-low">6</td><td>Maintains product quality</td></tr>
+                <tr><td>Excessive reboiler heat duty</td><td class="num">3</td><td>Excessive vaporization, pressure rise, possible decomposition</td><td class="num">5</td><td class="num risk-high">15</td><td>Heating valve open too long</td><td>High temperature shut down device</td><td class="num">1</td><td class="num">5</td><td class="num risk-low">5</td><td>Prevents runaway temperature and over-pressurization</td></tr>
+                <tr><td>Reboiler liquid level low</td><td class="num">3</td><td>Heating surfaces too dry leading to equipment damage</td><td class="num">5</td><td class="num risk-high">15</td><td>Excessive bottoms outlet flow or malfunction</td><td>Low low level interlock to stop heating</td><td class="num">1</td><td class="num">5</td><td class="num risk-low">5</td><td>Prevents reboiler from overheating</td></tr>
+                <tr><td>Reboiler tube leaking</td><td class="num">2</td><td>Process stream contamination, unstable pressure</td><td class="num">5</td><td class="num risk-mod">10</td><td>Corrosion in tank or thermal stress</td><td>Leakage monitor, material characterization / verification</td><td class="num">1</td><td class="num">5</td><td class="num risk-low">5</td><td>Very important with acidic process reagents</td></tr>
+                <tr><td>High feed flow</td><td class="num">4</td><td>Column flooding and reduced separation efficiency</td><td class="num">4</td><td class="num risk-high">16</td><td>Feed valve open too long, upstream pump malfunction producing too high a flow rate</td><td>High flow alarm and pressure monitoring</td><td class="num">2</td><td class="num">4</td><td class="num risk-low">8</td><td>Prevents excess in the column loading</td></tr>
+                <tr><td>Low / no feed flow</td><td class="num">3</td><td>Reduced production of vanillin</td><td class="num">4</td><td class="num risk-mod">12</td><td>Upstream pump malfunction or blocked feed in pipes</td><td>Low flow alarm and reboiler duty reduction</td><td class="num">1</td><td class="num">4</td><td class="num risk-low">4</td><td>Stops operation without sufficient feed</td></tr>
+                <tr><td>High feed temperature</td><td class="num">3</td><td>Excess vapor formation, possible flooding</td><td class="num">4</td><td class="num risk-mod">12</td><td>HEAT-5 temperature controller failure</td><td>High temperature alarm on feed stream</td><td class="num">1</td><td class="num">4</td><td class="num risk-low">4</td><td>Maintains the required conditions in column</td></tr>
+                <tr><td>Low feed temperature</td><td class="num">4</td><td>Reboiler is overworked, and incomplete separation</td><td class="num">3</td><td class="num risk-mod">12</td><td>Insufficient heating in HEAT-5</td><td>Low temperature alarm and routine heater maintenance</td><td class="num">2</td><td class="num">3</td><td class="num risk-low">6</td><td>Improves plant energy efficiency and final product quality</td></tr>
+                <tr><td>Column flooding</td><td class="num">3</td><td>Increased pressure drop across column, entrainment, poor separation</td><td class="num">4</td><td class="num risk-mod">12</td><td>Excessive vapor or liquid flow</td><td>Deviation pressure alarm with automatic feed flow rate reducer</td><td class="num">1</td><td class="num">4</td><td class="num risk-low">4</td><td>Prevents column overloading</td></tr>
+                <tr><td>Tray damage / fouling</td><td class="num">3</td><td>Decreased vapor–liquid contact, poor separation</td><td class="num">4</td><td class="num risk-mod">12</td><td>Deposition of process materials along surfaces, or corrosion and mechanical damage from volatile reagents</td><td>Routine cleaning of column</td><td class="num">2</td><td class="num">4</td><td class="num risk-low">8</td><td>Prevents a decline in separation efficiency over time</td></tr>
+                <tr><td>Blockage of bottoms outlet</td><td class="num">3</td><td>Too much liquid in distillation column, flooding</td><td class="num">4</td><td class="num risk-mod">12</td><td>Deposition or precipitation of process materials along surfaces, or blocked outlet valve</td><td>High level alarm, and heating interlock</td><td class="num">1</td><td class="num">4</td><td class="num risk-low">4</td><td>Prevents excess liquid from accumulating above what the column can handle</td></tr>
+                <tr><td>Overhead product leaking</td><td class="num">3</td><td>Flammable solvent release and worker exposure</td><td class="num">5</td><td class="num risk-high">15</td><td>Damaged or worn down seal or gasket</td><td>Vapor detection device and routine leak inspections</td><td class="num">1</td><td class="num">5</td><td class="num risk-low">5</td><td>Leakage carries a high risk of fire due to a vapor stream containing ethyl acetate</td></tr>
+                <tr><td>Incorrect feed composition</td><td class="num">3</td><td>Off spec product, and inefficient separation</td><td class="num">3</td><td class="num risk-mod">12</td><td>Malfunction of upstream mixing or extraction</td><td>Feed composition monitoring</td><td class="num">2</td><td class="num">3</td><td class="num risk-low">6</td><td>Ensures complete ethyl acetate separation</td></tr>
+                <tr><td>Control system failure</td><td class="num">4</td><td>Loss of temperature and pressure regulation</td><td class="num">5</td><td class="num risk-high">15</td><td>Power loss or control system malfunction</td><td>Interlocks and fail safe valves</td><td class="num">1</td><td class="num">5</td><td class="num risk-low">5</td><td>Prevents uncontrolled operating conditions</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="scroll-note">The table scrolls sideways on a narrow screen.</p>
+
+          <div class="key">
+            <span class="key__item"><span class="key__chip" style="background:#C0392B"></span> High risk</span>
+            <span class="key__item"><span class="key__chip" style="background:#E9C46A"></span> Moderate risk</span>
+            <span class="key__item"><span class="key__chip" style="background:#6FA97A"></span> Low risk</span>
+          </div>
+          <p class="abbr">LR likelihood rating · SR severity rating · RPN risk priority number · NLR new likelihood rating · NSR new severity rating · NRPN new risk priority number</p>
+        </section>
+
+        <section class="section" id="report">
+          <h2><svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.8C10.6 5.6 8.6 5 6 5H3.5v13H6c2.6 0 4.6.6 6 1.8"/><path d="M12 6.8C13.4 5.6 15.4 5 18 5h2.5v13H18c-2.6 0-4.6.6-6 1.8"/><path d="M12 6.8v13"/></svg><span>The full report</span></h2>
+          <p>The complete design report runs to 135 pages. Open a section from the contents on the left, or scroll straight through.</p>
+          <p><a href="files/Vanillin-Design-Report.pdf" target="_blank" rel="noopener">Open the report in a new tab</a> &nbsp;·&nbsp; <a href="files/Vanillin-Design-Report.pdf" download>Download the PDF</a></p>
+
+          <div class="reader" id="reader" data-pdf="files/Vanillin-Design-Report.pdf" style="margin-top:24px">
+            <div class="reader__side">
+              <div class="reader__sidehead">
+                <span>Table of contents</span>
+                <button type="button" id="reader-collapse" style="background:none;border:0;color:inherit;font-family:inherit;font-size:0.72rem;cursor:pointer;text-transform:none;letter-spacing:0">Collapse all</button>
+              </div>
+              <div class="reader__toc" id="reader-toc"></div>
+            </div>
+            <div class="reader__main">
+              <div class="reader__bar">
+                <button type="button" id="reader-prev">Previous</button>
+                <button type="button" id="reader-next">Next</button>
+                <label for="reader-page">Page</label>
+                <input type="number" id="reader-page" value="1" min="1" aria-label="Go to page">
+                <span>of <span id="reader-total">135</span></span>
+              </div>
+              <div class="reader__pages" id="reader-pages">
+                <p class="reader__status">Loading the report&hellip;</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="results">
+          <h2><svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3.2" height="5"/><rect x="13.5" y="8" width="3.2" height="9"/></svg><span>What we found</span></h2>
+          <p>The process works, and the economics hold up, with one large caveat about the up-front cost. At an estimated selling price of $41.18 per kilogram of vanillin, the base case gives an internal rate of return of 12.5%, a return on investment of 14.4%, a net present value of about $23.2 million and a payback period of roughly 7.1 years over an 18-year operating life. That is a heavy initial investment followed by a steady cash flow, which is the shape most plant designs take.</p>
+          <p>At 1,600 metric tons a year the plant would cover around 8% of world vanillin demand, and it would do it from a waste stream rather than from petrochemicals. Because the oxidation step uses air rather than a metal catalyst, there is no spent catalyst to dispose of and no metal removal needed downstream, which simplifies the waste handling considerably. The trade-off is a large nitrogen-rich off-gas that would need vent treatment before the plant could be permitted.</p>
+          <p>What I took away from it is how much a design depends on the assumptions underneath it. Several units would need adjustment before anyone built this, and the economics move sharply with the capital cost estimate. Saying so clearly is part of the work.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span class="footer__name">Caroline Gardner</span>
+    <span>Boulder, Colorado</span>
+    <span class="footer__links">
+      <a href="https://www.linkedin.com/in/caroline-gardner-127816294/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.4"/><path d="M7.4 10.2v6.6"/><path d="M7.4 7.5h.01"/><path d="M11.2 16.8v-6.6"/><path d="M11.2 12.6c0-1.4 1-2.4 2.4-2.4s2.6 1 2.6 2.7v4.1"/></svg>LinkedIn</a>
+      <a href="mailto:caroline.gardner@colorado.edu">caroline.gardner@colorado.edu</a>
+      <a href="files/Caroline-Gardner-Resume.pdf" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11"/><path d="M8 10.8 12 14.8l4-4"/><path d="M4.5 16.5v2.2a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-2.2"/></svg>Résumé</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script type="module" src="assets/js/reader.js"></script>
+</body>
+</html>
